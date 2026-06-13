@@ -1,0 +1,116 @@
+<!-- html setup for petalpomodoro app -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetalPomodoro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- config colors and fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        petalpink: '#fdecf7',
+                        petalred: '#f082b0',
+                        petalgreen: '#d4f5d1',
+                        petalyellow: '#f7f5dd',
+                        petalblue: '#e0e9f5',
+                    },
+                    fontFamily: {
+                        mono: ['Courier', 'Courier New', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+<!--main setup -->
+</head>
+<body class="bg-petalpink font-mono min-h-screen flex flex-col items-center justify-between p-6">
+
+    <header class="w-full max-w-5xl flex justify-between items-center bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-sm">
+        <h1 class="text-2xl font-bold text-petalred">PetalPomodoro</h1>
+        
+        <div class="flex gap-3">
+            <button id="notes-btn" class="p-2 hover:bg-petalblue rounded-xl transition" title="Notes">📝 Notes</button>
+            <button id="calendar-btn" class="p-2 hover:bg-petalblue rounded-xl transition" title="Calendar">📅 Calendar</button>
+            <button id="upload-btn" class="p-2 hover:bg-petalblue rounded-xl transition" title="Upload">📤 Upload</button>
+            <button id="audio-btn" class="p-2 hover:bg-petalblue rounded-xl transition" title="Toggle Audio">🔇 Sound</button>
+        </div>
+    </header>
+
+    <main class="flex flex-col items-center gap-8 my-auto">
+        
+        <div class="bg-petalgreen p-8 rounded-3xl shadow-md text-center w-80 border-4 border-white">
+            <h2 id="timer-state" class="text-xl font-bold text-gray-700 uppercase tracking-wider mb-2">Timer</h2>
+            <div id="timer-display" class="text-5xl font-black text-white drop-shadow-sm my-4">00:00</div>
+            
+
+            <div class="flex justify-center gap-2">
+                <button id="start-btn" class="bg-white text-gray-800 px-4 py-2 rounded-xl font-bold shadow-sm hover:bg-gray-100 active:scale-95 transition">Start</button>
+                <button id="pause-btn" class="bg-white text-gray-800 px-4 py-2 rounded-xl font-bold shadow-sm hover:bg-gray-100 active:scale-95 transition" disabled>Pause</button>
+                <button id="reset-btn" class="bg-white text-gray-800 px-4 py-2 rounded-xl font-bold shadow-sm hover:bg-gray-100 active:scale-95 transition">Reset</button>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl shadow-md w-96 h-64 flex flex-col items-center justify-center border border-gray-100">
+            <div id="flower-stage" class="text-6xl animate-bounce mb-2">🌱</div>
+            <p class="text-sm text-gray-400">Your flower is starting to sprout...</p>
+        </div>
+
+    </main>
+
+    <footer class="w-full max-w-3xl bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-sm flex flex-wrap justify-around gap-4 text-sm">
+        <div class="flex items-center gap-2">
+            <label for="work-time" class="font-bold text-gray-700">Work:</label>
+            <input type="number" id="work-time" value="25" min="1" max="240" class="w-16 p-1 border rounded-lg text-center focus:outline-petalred"> <span class="text-gray-400">min</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <label for="short-break" class="font-bold text-gray-700">Short Break:</label>
+            <input type="number" id="short-break" value="5" min="1" max="120" class="w-16 p-1 border rounded-lg text-center focus:outline-petalred"> <span class="text-gray-400">min</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <label for="long-break" class="font-bold text-gray-700">Long Break:</label>
+            <input type="number" id="long-break" value="20" min="1" max="480" class="w-16 p-1 border rounded-lg text-center focus:outline-petalred"> <span class="text-gray-400">min</span>
+        </div>
+    </footer>
+<!-- notes modal -->
+<div id="notes-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="bg-petalBlue p-6 rounded-3xl shadow-xl w-full max-w-md border-4 border-white mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-gray-800">📝 Take notes here!</h3>
+                <button id="close-notes" class="text-gray-500 hover:text-gray-800 font-bold text-xl">&times;</button>
+            </div>
+            <textarea id="note-box" rows="8" class="w-full p-3 rounded-xl border border-gray-200 focus:outline-petalRed resize-none" placeholder="Type your thoughts or goals here..."></textarea>
+            <div class="flex justify-end gap-2 mt-4">
+                <button id="save-note-btn" class="bg-petalGreen text-gray-800 font-bold px-4 py-2 rounded-xl hover:bg-opacity-80 transition">Save Note</button>
+            </div>
+        </div>
+    </div>
+<!-- calendar modal -->
+    <div id="calendar-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded-3xl shadow-xl w-full max-w-md mx-4 text-center">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-gray-800">📅 Schedule Future Sessions</h3>
+                <button id="close-calendar" class="text-gray-500 hover:text-gray-800 font-bold text-xl">&times;</button>
+            </div>
+            <p class="text-xs text-gray-400 mb-4">Select future dates for your Pomodoro sessions!</p>
+            
+            <input type="date" id="date-picker" class="w-full p-2 border rounded-xl mb-4 text-center focus:outline-petalRed">
+            
+            <button id="save-date-btn" class="bg-petalGreen text-gray-800 font-bold w-full py-2 rounded-xl mb-4 hover:bg-opacity-80 transition">Save Future Date</button>
+            
+            <div class="text-left">
+                <h4 class="text-sm font-bold text-gray-700 mb-2">Saved Dates:</h4>
+                <div id="saved-dates-container" class="max-h-24 overflow-y-auto border rounded-xl p-2 text-xs text-gray-600 bg-gray-50 space-y-1">
+                    <p id="no-dates-text" class="text-gray-400 italic">No dates saved yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-audio" src="audiopetal.mp3" loop></audio>
+
+</body>
+</html>
